@@ -1,0 +1,19 @@
+# --- Core Deep Learning ---
+torch>=2.0.0
+torchvision
+timm==0.9.2
+
+# --- Data Processing & Augmentation ---
+numpy<2.0.0
+opencv-python
+albumentations==1.4.0
+scipy
+einops
+
+# --- Visualization & Tools ---
+matplotlib
+tqdm
+tensorboard
+pandas
+scikit-learn
+imageio-ffmpeg

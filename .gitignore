@@ -1,0 +1,43 @@
+# Local tooling
+.codex
+
+# Dataset directories
+Data_Final_raw/
+nnUNet_raw/
+Dataset_Clean/
+Dataset/
+Dataset_Lesion/
+Dataset_Lesion_FrameMix/
+models_v1/model_pth
+models_v2/model_pth
+dataset.zip
+source.zip
+install.txt
+.gradio
+nn_model/models/
+models_old/baseline/models/*.pth
+models_old/optim/models_adam/*.pth
+
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.ipynb_checkpoints/
+.python-version
+.venv/
+venv/
+env/
+
+# Environment files
+.env
+.env.*
+
+# Logs
+*.log
+
+# Editors / OS
+.DS_Store
+.idea/
+.vscode/

@@ -1,0 +1,94 @@
+experiment:
+  # Name used for logs, folders, plots and reports.
+  name: experiment
+
+  # Global seed for reproducibility.
+  seed: 42
+
+  # Device used for training.
+  # Common values: cuda, cpu
+  device: cuda
+
+dataset:
+  # Root directory of the dataset.
+  # Expected structure:
+  #
+  # root_dir/
+  # ├── train/
+  # │   ├── images/
+  # │   └── masks/
+  # ├── val/
+  # │   ├── images/
+  # │   └── masks/
+  # └── test/
+  #     ├── images/
+  #     └── masks/
+  root_dir: /path/to/Dataset
+
+  # Split folder names.
+  train_split: train
+  val_split: val
+  test_split: test
+
+  # If true, images without masks are allowed and replaced with empty masks.
+  allow_missing_masks: false
+
+dataloader:
+  # Number of images per batch.
+  batch_size: 8
+
+  # Number of CPU workers for loading data.
+  num_workers: 8
+
+  # Enables faster CPU → GPU transfer when using CUDA.
+  pin_memory: true
+
+  # Drop last incomplete batch during training.
+  drop_last: false
+
+
+training:
+  # Number of training epochs.
+  epochs: 50
+
+  # Resume training from a checkpoint.
+  # Set to null to start from scratch.
+  resume_from: null
+
+evaluation:
+  # Thresholds used for threshold analysis.
+  thresholds: [0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 0.9]
+
+  # Metric used to select the best threshold.
+  # Common values: dice, iou, precision, recall
+  selection_metric: dice
+
+output:
+  # Root directory for this run.
+  # All default outputs will be created inside this folder.
+  run_dir: results/transunet_experiment
+
+  # If true, the full run directory is zipped at the end.
+  zip_results: true
+
+  # Optional custom zip name.
+  # If null, paths.py will use the default archive name.
+  zip_name: null
+
+  # Optional path overrides.
+  # Leave null to use automatic defaults from paths.py.
+  raw_log: null
+  metrics_csv: null
+  config_used: null
+
+  checkpoints_dir: null
+  last_checkpoint: null
+  best_checkpoint: null
+
+  curves_dir: null
+  threshold_dir: null
+  threshold_results: null
+  threshold_plot: null
+
+  independent_dir: null
+  predictions_dir: null
